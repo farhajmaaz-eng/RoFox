@@ -1,0 +1,22 @@
+name: Build RoFox (Windows x64)
+on: {push: {branches: [main]}, workflow_dispatch: {}}
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MozillaBuild + VS2022 deps
+        shell: powershell
+        run: ./tools/prepare-windows.ps1
+      - name: Fetch Firefox, apply RoFox overlay, build & package
+        shell: powershell
+        run: ./tools/build-windows.ps1
+      - uses: actions/upload-artifact@v4
+        with: {name: RoFox-Windows-x64, path: "firefox/obj-rofox/dist/install/sea/*"}
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node --test tests/*.test.mjs
