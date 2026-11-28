@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../lib/theme.css"><style>
+body{display:flex;flex-direction:column;height:100vh} header{padding:10px;border-bottom:1px solid var(--border)}
+.tab{display:flex;gap:8px;padding:7px 10px;border-radius:6px;cursor:pointer;align-items:center} .tab:hover{background:var(--surface)} .tab.active{background:var(--accent-dim)} .tab img{width:16px;height:16px} .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px} section{padding:0 10px 10px;overflow:auto}
+</style></head><body>
+<header><div class="row"><strong style="font-size:15px">🦊 RoFox</strong><span class="muted">for Roblox devs</span></div>
+<select id="ws" style="margin-top:8px"></select><div class="row" style="margin-top:6px"><button id="ws-new">+ Workspace</button><button id="ws-open">Open workspace tabs</button></div></header>
+<nav>
+<button data-page="api-explorer.html">API Explorer</button><button data-page="luau.html">Luau Studio</button>
+<button data-page="assets.html">Asset IDs</button><button data-page="ai.html">AI Assistant</button>
+<button data-page="research.html">Research & Notes</button><button data-page="home.html">RoFox Home</button>
+</nav>
+<section><div class="muted" style="margin-bottom:6px">VERTICAL TABS</div><div id="tabs"></div></section>
+<script type="module" src="panel.js"></script></body></html>
