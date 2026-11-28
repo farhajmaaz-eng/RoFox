@@ -1,0 +1,8 @@
+
+:root{--bg:#0a0c0e;--surface:#111417;--surface2:#171b1f;--border:#23282e;--text:#e8edf2;--muted:#8b96a3;--accent:#7cc4ff;--accent-dim:#1c2f42;--danger:#ff7a7a;--ok:#7ee2a0}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:13px/1.5 system-ui,'Segoe UI',sans-serif}
+button{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;cursor:pointer} button:hover{border-color:var(--accent)} button.primary{background:var(--accent-dim);border-color:var(--accent)}
+input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 9px;width:100%}
+a{color:var(--accent)} .muted{color:var(--muted)} .row{display:flex;gap:8px;align-items:center} .card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px}
+.tok-keyword{color:#7cc4ff}.tok-string{color:#a8d8a8}.tok-number{color:#f0c674}.tok-comment{color:#6a7683;font-style:italic}.tok-ident{color:#e8edf2}.tok-punct{color:#9aa7b4}
+pre{background:#0d1013;border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;white-space:pre-wrap}
