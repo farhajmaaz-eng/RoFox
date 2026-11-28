@@ -1,0 +1,71 @@
+{
+ "manifest_version": 2,
+ "name": "RoFox \u2014 Roblox Developer Browser",
+ "version": "0.1.0",
+ "description": "Workspaces, vertical tabs, Roblox API/Luau toolkit and modular AI, built into Firefox.",
+ "browser_specific_settings": {
+  "gecko": {
+   "id": "rofox@rofox.dev",
+   "strict_min_version": "128.0"
+  }
+ },
+ "permissions": [
+  "tabs",
+  "storage",
+  "bookmarks",
+  "history",
+  "downloads",
+  "contextMenus",
+  "nativeMessaging",
+  "activeTab",
+  "<all_urls>"
+ ],
+ "background": {
+  "page": "background.html"
+ },
+ "sidebar_action": {
+  "default_title": "RoFox",
+  "default_panel": "sidebar/panel.html",
+  "default_icon": "icons/icon.svg"
+ },
+ "browser_action": {
+  "default_title": "RoFox Toolkit",
+  "default_popup": "pages/popup.html",
+  "default_icon": "icons/icon.svg"
+ },
+ "options_ui": {
+  "page": "options/options.html",
+  "open_in_tab": true
+ },
+ "commands": {
+  "toggle-sidebar": {
+   "suggested_key": {
+    "default": "Ctrl+Shift+R"
+   },
+   "description": "Toggle RoFox sidebar"
+  },
+  "new-workspace-tab": {
+   "suggested_key": {
+    "default": "Ctrl+Shift+T"
+   },
+   "description": "New tab in active workspace"
+  }
+ },
+ "content_scripts": [
+  {
+   "matches": [
+    "*://*.roblox.com/*",
+    "*://devforum.roblox.com/*",
+    "*://create.roblox.com/*"
+   ],
+   "js": [
+    "content/roblox.js"
+   ],
+   "run_at": "document_idle"
+  }
+ ],
+ "web_accessible_resources": [
+  "lib/*",
+  "pages/*"
+ ]
+}
